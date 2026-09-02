@@ -6,27 +6,22 @@ function SignIn() {
     const { signIn } = useSignIn()
 
     const signInWithGoogle = async () => {
-        try {
-            await signIn.sso({
-                strategy: "oauth_google",
-                redirectCallbackUrl: "/sso-callback",
-                redirectUrl: "/"
-            })
-        } catch (error) {
-            console.error("Google sign-in failed:", error)
-        }
+        const result = await signIn.sso({
+            strategy: "oauth_google",
+            redirectCallbackUrl: "/sso-callback",
+            redirectUrl: "/",
+        })
+
+        console.log("Google result:", result)
     }
 
     const signInWithGithub = async () => {
-        try {
-            await signIn.sso({
-                strategy: "oauth_github",
-                redirectCallbackUrl: "/sso-callback",
-                redirectUrl: "/"
-            })
-        } catch (error) {
-            console.error("Github sign-in failed:", error)
-        }
+        const result = await signIn.sso({
+            strategy: "oauth_github",
+            redirectCallbackUrl: "/sso-callback",
+            redirectUrl: "/"
+        })
+        console.log("Github result:", result)
     }
 
     return (
